@@ -98,7 +98,7 @@ def live_documents(notice_id: str, session: requests.Session | None = None) -> t
         o = r.json()
     body = " ".join(d.get("body", "") for d in (o.get("description") or []))
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
-    title = (o.get("data") or {}).get("title") or ""
+    title = (o.get("data2") or o.get("data") or {}).get("title") or ""
     files = attachments.fetch(nid, WORK / "att_mail", s)
     return {"notice_id": nid, "title": title, "description": text, "cancelled": bool(o.get("cancelled")),
             "archived": bool(o.get("archived")), "deleted": bool(o.get("deleted"))}, files
