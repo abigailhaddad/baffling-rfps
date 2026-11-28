@@ -28,6 +28,11 @@ or they give too little time to respond for what is being bought.
    write its headline, verifies that too, and writes `data/issues/<date>.json`.
 6. `baffling.site` builds the static site; `.github/workflows/daily.yml` runs it all at 11:00 UTC and deploys to
    Cloudflare Pages.
+7. `baffling.mail` sends the week's pick as the "Baffling RFP of the Week" topic of the Federal Data Stories newsletter
+   (Buttondown, via [topic-mail](https://github.com/abigailhaddad/topic-mail)); `.github/workflows/email.yml`,
+   Wednesdays 13:00 UTC. It reads only collected data, re-checks every quote it shows against SAM.gov, and sends
+   nothing if the newest collected day is over 8 days old. Real sends need the repository variable
+   `SEND_ENABLED=true` and are saved to `posts/baffling/` for https://data-stories.abigailhaddad.com/baffling/.
 
 ## Limits
 

@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "anthropic>=0.70",
     "requests>=2.32",
+    "topic-mail",
 ]
 
 [dependency-groups]
@@ -13,6 +14,9 @@ dev = ["pytest>=8"]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+topic-mail = { git = "https://github.com/abigailhaddad/topic-mail", rev = "dcd7fd5" }
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
