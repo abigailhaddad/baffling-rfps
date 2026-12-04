@@ -16,7 +16,7 @@ dev = ["pytest>=8"]
 package = false
 
 [tool.uv.sources]
-topic-mail = { git = "https://github.com/abigailhaddad/topic-mail", rev = "dcd7fd5" }
+topic-mail = { git = "https://github.com/abigailhaddad/topic-mail", rev = "368f74f" }
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
